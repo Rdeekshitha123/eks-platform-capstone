@@ -35,4 +35,14 @@ module "platform" {
     private-a = { cidr_block = "10.1.3.0/24", availability_zone = "us-east-1a" }
     private-b = { cidr_block = "10.1.4.0/24", availability_zone = "us-east-1b" }
   }
+
+  public_subnet_tags = {
+    "kubernetes.io/role/elb"         = "1"
+    "kubernetes.io/cluster/eks-prod" = "shared"
+  }
+
+  private_subnet_tags = {
+    "kubernetes.io/role/internal-elb" = "1"
+    "kubernetes.io/cluster/eks-prod"  = "shared"
+  }
 }
